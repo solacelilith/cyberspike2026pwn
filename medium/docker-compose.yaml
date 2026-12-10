@@ -1,0 +1,9 @@
+services:
+  government_secrets:
+    build: ./src/
+    container_name: government_secrets
+
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - 2337:2337

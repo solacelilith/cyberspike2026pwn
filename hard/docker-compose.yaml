@@ -1,0 +1,9 @@
+services:
+  secure_badge_reader:
+    build: ./src/
+    container_name: secure_badge_reader
+
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - 3337:3337
