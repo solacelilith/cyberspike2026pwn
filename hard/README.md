@@ -52,7 +52,7 @@ the out-of-bounds check (`if (length > MAX_ID_DATA_LEN) {`). The length field in
 `uint16_t` however and is used as a `size_t` in `len = hex_to_bytes(data_hex, data, length)`.
 This allows us to set the size field as `-1` (`0xffff` as a `uint16_t`) and overflow the allocated buffer.
 We can overwrite the return address like this and write our own shellcode. Since this is bare-metal
-firmware without any of the extra security features enabled then there is no inherit ASLR or NX protection
+firmware without any of the extra security features enabled then there is no inherent ASLR or NX protection
 and we can just jump to the shellcode we put on the stack.
 
 There is a `solve.py` script as well. To test it against a remote target, change the
